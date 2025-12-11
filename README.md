@@ -1,5 +1,10 @@
 # app
 
+## Personal Expense Tracking app
+
+This is a simple expense tracking app that allows you to see a list of expenses
+and to add new expenses.
+
 To install dependencies:
 
 ```bash
