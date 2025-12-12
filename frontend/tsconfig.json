@@ -8,8 +8,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@server/*": ["../server/*"],
+      "@shared/*": ["../shared/*"],
     }
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*", "../../shared/*"]
 }

@@ -18,7 +18,7 @@ export const Route = createFileRoute('/_authenticated/create-exprense')({
 
 const expenseFormSchema = z.object({
   title: z.string().min(5).max(32),
-  amount: z.number().int()
+  amount: z.string()
 });
 
 function CreateExpense() {
@@ -27,13 +27,13 @@ function CreateExpense() {
   const form = useForm({
     defaultValues: {
       title: '',
-      amount: 0,
+      amount: '0',
     },
     validators: {
       onSubmit: expenseFormSchema,
     },
     onSubmit: async ({ value }) => {
-      await new Promise(r => setTimeout(r, 1000))
+      await new Promise(r => setTimeout(r, 180))
 
       const res = await api.expenses.$post({ json: value })
       if (!res.ok) {
@@ -85,9 +85,9 @@ function CreateExpense() {
                   id={field.name}
                   name={field.name}
                   value={field.state.value}
-                  type="number"
+                  type="text"
                   onBlur={field.handleBlur}
-                  onChange={(e) => field.handleChange(e.target.valueAsNumber)}
+                  onChange={(e) => field.handleChange(e.target.value)}
                 />
                 {!field.state.meta.isValid && (
                   <FieldError>{field.state.meta.errors.join(', ')}</FieldError>

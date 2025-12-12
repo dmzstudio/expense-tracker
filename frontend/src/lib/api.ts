@@ -1,5 +1,5 @@
 import { hc } from 'hono/client';
-import { type ApiRoutes } from "../../../server/app";
+import { type ApiRoutes } from "@shared/api";
 import { queryOptions } from '@tanstack/react-query';
 
 const client = hc<ApiRoutes>('/');
